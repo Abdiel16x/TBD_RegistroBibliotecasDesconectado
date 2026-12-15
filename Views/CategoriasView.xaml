@@ -1,0 +1,36 @@
+﻿<UserControl x:Class="TBD_RegistroBibliotecasDesconectado.Views.CategoriasView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TBD_RegistroBibliotecasDesconectado.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+        <StackPanel>
+            <Border Background="#FFFFFF" CornerRadius="10" Padding="20" Margin="0,0,0,20">
+                <StackPanel>
+                    <Grid Margin="0,0,0,15">
+                        <TextBlock FontSize="17" FontWeight="Bold" Foreground="#172C46" VerticalAlignment="Center">Categorías registradas</TextBlock>
+                        <Button Command="{Binding NuevaCategoriaCommand}" HorizontalAlignment="Right" Padding="15,8" BorderThickness="0" Background="#315477" Foreground="#FFFFFF">Nueva categoría</Button>
+                    </Grid>
+                    <DataGrid ItemsSource="{Binding ListaCategorias}" SelectedItem="{Binding CategoriaSeleccionada}"
+                              AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              BorderThickness="0" RowHeight="35" Background="#FFFFFF">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding IdCategoria}" Width="55"/>
+                            <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="200"/>
+                            <DataGridTextColumn Header="Descripción" Binding="{Binding Descripcion}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                        <Button Command="{Binding EditarCommand}" Padding="15,8" Margin="5" BorderThickness="0" Background="#A9BBD0" Foreground="#000000">Editar seleccionada</Button>
+                        <Button Command="{Binding EliminarCommand}" Padding="15,8" Margin="5" BorderThickness="0" Background="#172C46" Foreground="#FFFFFF">Eliminar seleccionada</Button>
+                    </StackPanel>
+                    <TextBlock Text="{Binding Error}" Foreground="#315477" TextAlignment="Center"></TextBlock>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

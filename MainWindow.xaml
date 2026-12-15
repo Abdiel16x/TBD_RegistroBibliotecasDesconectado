@@ -4,9 +4,61 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TBD_RegistroBibliotecasDesconectado"
+        xmlns:vm="clr-namespace:TBD_RegistroBibliotecasDesconectado.ViewModels"
+        xmlns:v="clr-namespace:TBD_RegistroBibliotecasDesconectado.Views"
         mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
         Title="MainWindow" Height="450" Width="800">
+    <Window.DataContext>
+        <vm:MainViewModel></vm:MainViewModel>
+    </Window.DataContext>
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:CatalogosViewModel}">
+            <v:CatalogosView></v:CatalogosView>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:LibrosViewModel}">
+            <v:LibrosView></v:LibrosView>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AgregarLibroViewModel}">
+            <v:AgregarLibroView></v:AgregarLibroView>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ConsultasViewModel}">
+            <v:ConsultasView></v:ConsultasView>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CategoriasViewModel}">
+            <v:CategoriasView></v:CategoriasView>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AgregarCategoriaViewModel}">
+            <v:AgregarCategoriasView></v:AgregarCategoriasView>
+        </DataTemplate>
+    </Window.Resources>
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="160"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
 
+        <Border Background="#172C46" Padding="12">
+            <StackPanel>
+                <TextBlock Foreground="#FFFFFF" FontSize="16" FontWeight="Bold" Margin="0,6,0,18" TextWrapping="Wrap">Menu del Registro</TextBlock>
+
+                <Button Command="{Binding CambiarVentanaCommand}" CommandParameter="{Binding LibrosVM}"
+        Padding="8,8" Margin="0,0,0,6" BorderThickness="0" Background="#A9BBD0" Foreground="#172C46"
+        FontSize="13" FontWeight="SemiBold" HorizontalContentAlignment="Left">Libros</Button>
+                <Button Command="{Binding CambiarVentanaCommand}" CommandParameter="{Binding CatalogoVM}"
+        Padding="8,8" Margin="0,0,0,6" BorderThickness="0" Background="#A9BBD0" Foreground="#172C46"
+        FontSize="13" FontWeight="SemiBold" HorizontalContentAlignment="Left">Catálogo</Button>
+                <Button Command="{Binding CambiarVentanaCommand}" CommandParameter="{Binding ConsultasVM}"
+        Padding="8,8" Margin="0,0,0,6" BorderThickness="0" Background="#A9BBD0" Foreground="#172C46"
+        FontSize="13" FontWeight="SemiBold" HorizontalContentAlignment="Left">Consultas</Button>
+                <Button Command="{Binding CambiarVentanaCommand}" CommandParameter="{Binding CategoriasVM}"
+        Padding="8,8" Margin="0,0,0,6" BorderThickness="0" Background="#A9BBD0" Foreground="#172C46"
+        FontSize="13" FontWeight="SemiBold" HorizontalContentAlignment="Left">Categorías</Button>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Background="#EAF0F6">
+            <ContentControl Content="{Binding VentanaActual}"></ContentControl>
+        </Border>
     </Grid>
 </Window>
